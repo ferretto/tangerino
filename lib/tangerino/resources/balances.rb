@@ -1,0 +1,13 @@
+# frozen_string_literal: true
+
+module Tangerino
+  module Resources
+    # Banco de horas — balance-controller-v-2 (employer API).
+    class Balances < Base
+      # POST /v2/balance/summary. Options: employee_id, manager_id, start_date, end_date.
+      def summary(**params)
+        post("/v2/balance/summary", Util.convert(params, %w[startDate endDate]) { |v| Util.to_iso_date(v) })
+      end
+    end
+  end
+end

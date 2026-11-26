@@ -1,0 +1,18 @@
+/.bundle/
+/pkg/
+/tmp/
+/vendor/
+Gemfile.lock
+*.gem
+.DS_Store
+.env
+.rspec_status
+
+# Relatórios internos (fora do repositório)
+/reports/
+/examples/
+/bin/turnover-report
+*.csv
+*.pdf
+turnover.json
+__pycache__/

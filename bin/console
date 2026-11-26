@@ -1,0 +1,11 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "bundler/setup"
+require "tangerino"
+require "irb"
+
+# Usage: TANGERINO_TOKEN=... bin/console   ->  client.test
+def client = @client ||= Tangerino::Client.new
+
+IRB.start(__FILE__)

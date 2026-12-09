@@ -1,0 +1,27 @@
+name: Release
+
+# Publishes the gem to RubyGems.org via Trusted Publishing (OIDC): no API key stored anywhere.
+# Trigger: push a v* tag (e.g. git tag v0.2.0 && git push origin v0.2.0) or run manually.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  push:
+    if: github.repository == 'ferretto/tangerino'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+      - run: bundle exec rspec
+      - uses: rubygems/release-gem@v1
+        with:
+          await-release: true
+          setup-trusted-publisher: true

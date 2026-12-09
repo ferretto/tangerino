@@ -1,5 +1,6 @@
 # tangerino
 
+[![Gem Version](https://badge.fury.io/rb/tangerino.svg)](https://rubygems.org/gems/tangerino)
 [![CI](https://github.com/ferretto/tangerino/actions/workflows/ci.yml/badge.svg)](https://github.com/ferretto/tangerino/actions/workflows/ci.yml)
 
 Client Ruby para as APIs do **Tangerino / Sólides Ponto**, com integração para Rails.
@@ -23,7 +24,7 @@ A Sólides divide a API em três módulos, cada um em um host; o client cuida di
 
 ```ruby
 # Gemfile
-gem "tangerino", github: "ferretto/tangerino"
+gem "tangerino"
 ```
 
 ```bash
@@ -215,6 +216,14 @@ bundle exec rubocop
 TANGERINO_TOKEN=... bin/console   # depois: client.test
 RAILS_VERSION="~> 7.2.0" bundle update railties && bundle exec rspec  # testar com outra versão do Rails
 ```
+
+### Release
+
+A publicação no RubyGems é feita pelo GitHub Actions ([release.yml](.github/workflows/release.yml)) via
+Trusted Publishing, sem API key:
+
+1. Atualize `lib/tangerino/version.rb` e o `CHANGELOG.md`, faça o commit no `main`.
+2. `git tag v0.2.0 && git push origin v0.2.0`
 
 ## Licença
 

@@ -61,6 +61,14 @@ module Tangerino
       end
     end
 
+    # Converts Date/Time to "dd/MM/yyyy" (format required by POST /v2/balance/summary).
+    def to_br_date(value)
+      case value
+      when Date, Time then value.strftime("%d/%m/%Y")
+      else value
+      end
+    end
+
     # Applies +converter+ to the given keys (symbol or camel string) of +params+.
     def convert(params, keys, &converter)
       return params unless params

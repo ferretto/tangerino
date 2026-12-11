@@ -118,6 +118,17 @@ RSpec.describe "Tangerino resources" do
     end
   end
 
+  describe "balances" do
+    it "sends summary dates as dd/MM/yyyy" do
+      stub = stub_request(:post, "#{EMPLOYER}/v2/balance/summary")
+             .with(body: { employeeId: 10, startDate: "01/01/2026", endDate: "11/12/2026" })
+             .to_return(json({ "item" => {} }))
+
+      client.balances.summary(employee_id: 10, start_date: Date.new(2026, 1, 1), end_date: Date.new(2026, 12, 11))
+      expect(stub).to have_been_requested
+    end
+  end
+
   describe "reports" do
     it "returns a decodable time sheet file" do
       stub_request(:get, "#{REPORT}/time-sheet")

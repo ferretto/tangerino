@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.1.1] - 2026-12-11
 
 - `balances.summary` envia `startDate`/`endDate` como `dd/MM/yyyy`; a API recusava datas ISO com 400.
 
